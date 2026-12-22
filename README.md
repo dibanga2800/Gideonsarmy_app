@@ -17,10 +17,10 @@ This is a rewrite. The previous Google Sheets / NextAuth application has been re
 ```bash
 npm install
 cp .env.example .env.local
-npx next dev -p 3002
+npm run dev
 ```
 
-Open [http://localhost:3002](http://localhost:3002).
+Open [http://localhost:3000](http://localhost:3000).
 
 ```bash
 npm run test
