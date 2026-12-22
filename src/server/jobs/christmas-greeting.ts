@@ -6,11 +6,14 @@ import {
 	enqueueNotifications,
 	listUnsentNotifications,
 	markNotification,
-	sendDirectEmail,
 } from '@/server/notifications/notification-service'
+import { createEmailService } from '@/server/notifications/email-service'
 import { listActiveMembersForJobs } from '@/server/repositories/job-repository'
 
 const TYPE = 'CHRISTMAS_GREETING'
+
+/** Leaves headroom under the route's 60s limit; the retry run sends the rest. */
+const SEND_BUDGET_MS = 45_000
 
 export const isChristmasGreetingDay = (now: Date) => {
 	const { month, day } = getLondonYearMonthDay(now)
@@ -49,21 +52,33 @@ export const runChristmasGreetingJob = async (now = new Date()) => {
 	let sent = 0
 	let failed = 0
 
-	for (const row of unsent) {
-		const member = membersByKey.get(row.idempotency_key)
+	const email = createEmailService()
+	const startedAt = Date.now()
 
-		if (!member || !(await claimNotification(row.id))) {
-			continue
+	try {
+		for (const row of unsent) {
+			// Stop before claiming, so a member is never marked sent but not emailed.
+			if (Date.now() - startedAt > SEND_BUDGET_MS) {
+				break
+			}
+
+			const member = membersByKey.get(row.idempotency_key)
+
+			if (!member || !(await claimNotification(row.id))) {
+				continue
+			}
+
+			const result = await email.send(christmasGreetingEmail(member.first_name, member.email))
+
+			if (result.ok) {
+				sent += 1
+			} else {
+				failed += 1
+				await markNotification(row.id, 'FAILED')
+			}
 		}
-
-		const result = await sendDirectEmail(christmasGreetingEmail(member.first_name, member.email))
-
-		if (result.ok) {
-			sent += 1
-		} else {
-			failed += 1
-			await markNotification(row.id, 'FAILED')
-		}
+	} finally {
+		email.close()
 	}
 
 	logEvent({

@@ -8,6 +8,7 @@ const mocks = vi.hoisted(() => ({
 	claim: vi.fn(),
 	mark: vi.fn(),
 	send: vi.fn(),
+	close: vi.fn(),
 }))
 
 vi.mock('@/server/repositories/job-repository', () => ({ listActiveMembersForJobs: mocks.members }))
@@ -16,7 +17,9 @@ vi.mock('@/server/notifications/notification-service', () => ({
 	listUnsentNotifications: mocks.unsent,
 	claimNotification: mocks.claim,
 	markNotification: mocks.mark,
-	sendDirectEmail: mocks.send,
+}))
+vi.mock('@/server/notifications/email-service', () => ({
+	createEmailService: () => ({ send: mocks.send, close: mocks.close }),
 }))
 
 import { isChristmasGreetingDay, runChristmasGreetingJob } from './christmas-greeting'
@@ -43,12 +46,20 @@ describe('christmas greeting', () => {
 		await expect(runChristmasGreetingJob(now)).resolves.toEqual({ members: 1, sent: 1, failed: 0 })
 		expect(mocks.enqueue.mock.calls[0]?.[0][0].idempotencyKey).toBe('christmas:m1:2026')
 		expect(mocks.send).toHaveBeenCalledOnce()
+		expect(mocks.close).toHaveBeenCalledOnce()
 	})
 
 	it('does not send when another run already claimed the member', async () => {
 		mocks.claim.mockResolvedValue(false)
 		await runChristmasGreetingJob(now)
 		expect(mocks.send).not.toHaveBeenCalled()
+	})
+
+	it('leaves members unclaimed once the time budget is spent', async () => {
+		const clock = vi.spyOn(Date, 'now').mockReturnValueOnce(0).mockReturnValue(46_000)
+		await runChristmasGreetingJob(now)
+		expect(mocks.claim).not.toHaveBeenCalled()
+		clock.mockRestore()
 	})
 
 	it('marks a failed send so the next run retries it', async () => {

@@ -4,8 +4,7 @@ import { isChristmasGreetingDay, runChristmasGreetingJob } from '@/server/jobs/c
 import { isCronAuthorized } from '@/server/jobs/cron-auth'
 
 export const dynamic = 'force-dynamic'
-// One SMTP send per member, in sequence.
-export const maxDuration = 300
+export const maxDuration = 60
 
 export const GET = async (request: NextRequest) => {
 	if (!isCronAuthorized(request)) {
