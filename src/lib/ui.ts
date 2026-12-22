@@ -6,7 +6,7 @@
 const focusRing =
 	'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-600'
 
-const buttonBase = `inline-flex min-h-10 items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors ${focusRing} disabled:cursor-not-allowed disabled:opacity-50`
+const buttonBase = `inline-flex min-h-10 [@media(pointer:coarse)]:min-h-11 items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors ${focusRing} disabled:cursor-not-allowed disabled:opacity-50`
 
 export const primaryButtonClass = `${buttonBase} bg-navy-900 text-white shadow-card hover:bg-navy-800`
 
@@ -66,9 +66,9 @@ export const ddClass = 'mt-0.5 text-sm font-medium text-navy-950'
 
 export const cardLinkClass = `${cardClass} block transition-colors hover:border-navy-600/40 ${focusRing}`
 
-export const filterActiveClass = `inline-flex min-h-9 items-center rounded-lg bg-navy-900 px-3 text-sm font-semibold text-white ${focusRing}`
+export const filterActiveClass = `inline-flex min-h-9 [@media(pointer:coarse)]:min-h-11 items-center rounded-lg bg-navy-900 px-3 text-sm font-semibold text-white ${focusRing}`
 
-export const filterIdleClass = `inline-flex min-h-9 items-center rounded-lg px-3 text-sm font-medium text-slate-600 transition-colors hover:bg-cream-100 hover:text-navy-900 ${focusRing}`
+export const filterIdleClass = `inline-flex min-h-9 [@media(pointer:coarse)]:min-h-11 items-center rounded-lg px-3 text-sm font-medium text-slate-600 transition-colors hover:bg-cream-100 hover:text-navy-900 ${focusRing}`
 
 export const tableWrapClass = 'overflow-x-auto rounded-xl border border-line bg-white shadow-card'
 

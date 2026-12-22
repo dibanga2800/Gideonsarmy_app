@@ -2,9 +2,11 @@
 
 import { useState } from 'react'
 import {
+	deleteMemberInviteAction,
 	resendMemberInviteAction,
 	updateMemberInviteAction,
 } from '@/server/actions/member-actions'
+import { ConfirmDeleteForm } from '@/components/confirm-delete-form'
 import { PendingSubmitButton } from '@/components/pending-submit-button'
 import {
 	ghostButtonClass,
@@ -109,6 +111,16 @@ export const MemberInviteRow = ({
 								Resend
 							</PendingSubmitButton>
 						</form>
+						<ConfirmDeleteForm
+							action={deleteMemberInviteAction}
+							idName="inviteId"
+							idValue={id}
+							triggerLabel="Delete"
+							title="Delete this invitation?"
+							body={`${email} will be removed from the open invitations.`}
+							confirmLabel="delete"
+							triggerClassName={smallButtonClass}
+						/>
 					</div>
 				</div>
 			)}

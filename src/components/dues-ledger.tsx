@@ -81,7 +81,7 @@ export const DuesLedger = ({ action, year, rows }: DuesLedgerProps) => {
 					each row you record.
 				</p>
 			</div>
-			<div className="overflow-x-auto">
+			<div className="relative overflow-x-auto">
 				<table className="min-w-full text-left text-sm">
 					<caption className="sr-only">{year} dues ledger</caption>
 					<thead className="border-b border-line text-[0.8125rem] text-slate-500">
@@ -192,7 +192,7 @@ const LedgerMemberRow = ({
 
 	return (
 		<tr className="border-b border-cream-100 last:border-0 hover:bg-cream-50/60">
-			<th scope="row" className="sticky left-0 z-10 whitespace-nowrap bg-white px-4 py-2 font-medium text-navy-950 sm:pl-6">
+			<th scope="row" className="sticky left-0 z-10 min-w-[7rem] bg-white sm:whitespace-nowrap px-4 py-2 font-medium text-navy-950 sm:pl-6">
 				{memberDisplayName(member)}
 			</th>
 			{ledger.cells.map((cell) => {

@@ -16,12 +16,12 @@ From **Project Settings → API**:
 NEXT_PUBLIC_SUPABASE_URL=
 NEXT_PUBLIC_SUPABASE_ANON_KEY=
 SUPABASE_SERVICE_ROLE_KEY=
-NEXT_PUBLIC_SITE_URL=http://localhost:3002
+NEXT_PUBLIC_SITE_URL=http://localhost:3000
 ```
 
-Use the real port the Next.js app is running on (this project commonly uses `3002`). Never put the service-role key in a `NEXT_PUBLIC_*` variable.
+Local development uses port `3000`. Never put the service-role key in a `NEXT_PUBLIC_*` variable.
 
-Restart the Next.js process after saving `.env.local` (for example `npx next dev -p 3002`).
+Restart the Next.js process after saving `.env.local` (`npm run dev`).
 
 ## 3. Apply the database schema
 
@@ -123,17 +123,18 @@ https://YOUR_PROJECT_REF.supabase.co/auth/v1/callback
 3. In Supabase: **Authentication → Providers → Google**
 4. Paste the Google Client ID and Client Secret
 5. In Supabase URL configuration, set **Site URL** to your app origin:
-   - Local: `http://localhost:3002`
+   - Keep the production app URL as the Site URL: `https://gideonsarmy.rccglivingwater.org`
    - Production: `https://gideonsarmy.rccglivingwater.org`
 6. Add redirect URLs:
 
 ```text
-http://localhost:3002/auth/callback
+http://localhost:3000/auth/callback
 https://gideonsarmy.rccglivingwater.org/auth/callback
 ```
 
-Keep any Vercel-hostname callback that is still in use; do not remove the local
-callback needed for development.
+The local callback must be in the Redirect URLs allow-list. Keep any
+Vercel-hostname callback that is still in use. For local development, set
+`NEXT_PUBLIC_SITE_URL=http://localhost:3000` in `.env.local`.
 
 7. In **Authentication → Providers → Email**, enable Email. Keep public sign-ups disabled if the dashboard allows it; invited passwords are created by the application through the service role after an administrator invite. Do not store passwords in application tables.
 

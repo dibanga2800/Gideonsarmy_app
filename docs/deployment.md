@@ -17,13 +17,15 @@ npm run build
 
 Do not deploy until all four succeed.
 
-Local development for this project commonly uses:
+Local development uses port 3000:
 
 ```bash
-npx next dev -p 3002
+npm run dev
 ```
 
-(`npm run dev port 3002` fails because Next treats `port` as a project directory.)
+The dev script pins port 3000. For local OAuth, set
+`NEXT_PUBLIC_SITE_URL=http://localhost:3000` and allow
+`http://localhost:3000/auth/callback` in Supabase's Redirect URLs.
 
 ## Environment variables
 
@@ -121,7 +123,7 @@ Confirm in the Supabase dashboard:
 - Google Auth enabled
 - Site URL = production `NEXT_PUBLIC_SITE_URL`
 - Redirect URLs include `https://gideonsarmy.rccglivingwater.org/auth/callback`
-- Keep `http://localhost:3002/auth/callback` for local development and the Vercel hostname callback if it is still used
+- Keep `http://localhost:3000/auth/callback` for local development and the Vercel hostname callback if it is still used
 - Email public sign-ups remain disabled (invites / admin create only)
 - RLS enabled on member tables
 - Service role key never exposed as `NEXT_PUBLIC_*`
@@ -161,3 +163,8 @@ In Supabase **Authentication → URL configuration**:
 - Switching email provider to Resend
 - Full Playwright e2e against production Google OAuth in CI
 - Secret rotation beyond generating a fresh production `CRON_SECRET`
+
+## Migration 0023
+
+Apply `supabase/migrations/0023_admin_delete_member_invite.sql` before using
+**Delete** on an open invitation.

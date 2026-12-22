@@ -17,7 +17,7 @@ EMAIL_MODE=gmail
 GMAIL_USER=your-fellowship-gmail@gmail.com
 GMAIL_APP_PASSWORD=xxxx xxxx xxxx xxxx
 FELLOWSHIP_EMAIL_FROM=your-fellowship-gmail@gmail.com
-NEXT_PUBLIC_SITE_URL=http://localhost:3002
+NEXT_PUBLIC_SITE_URL=http://localhost:3000
 ```
 
 `FELLOWSHIP_EMAIL_FROM` can be left empty; it defaults to `GMAIL_USER`.
@@ -87,3 +87,13 @@ retries stay identical while next year’s message can differ.
      Europe/London month (for testing without waiting for the day)
 
 Scheduled production sending for birthdays and wedding anniversaries happens on the celebration day only, from 6am Europe/London: the morning run (`/api/jobs/celebrations`) sends it, and the evening run (`/api/jobs/notifications`) catches up anything missed that day. Gmail sending reuses one pooled SMTP connection per run. The celebrant receives a personal greeting; all other active members receive a separate celebration message. Event and dues reminders go out from the same two runs.
+
+## Christmas greeting
+
+`/api/jobs/christmas` emails every active member on 24 December. `vercel.json`
+runs it at 05:00 UTC (05:00 in the UK in December; Hobby schedules may run up to
+59 minutes later) with a 05:30 retry. Each member gets one per year, and on any
+other date the route does nothing.
+
+The wording is in `src/lib/notifications/christmas-email.ts`. To change the
+artwork, edit and run `node scripts/generate-christmas-art.mjs`.

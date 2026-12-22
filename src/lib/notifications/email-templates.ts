@@ -20,6 +20,15 @@ export interface EmailMessage {
 	subject: string
 	text: string
 	html: string
+	/** Pictures the HTML references as `cid:…`, so they show without loading remote content. */
+	inlineImages?: InlineImage[]
+}
+
+export interface InlineImage {
+	cid: string
+	filename: string
+	contentType: string
+	base64: string
 }
 
 export interface EmailCta {

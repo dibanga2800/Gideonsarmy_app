@@ -51,6 +51,7 @@ Apply:
 - `supabase/migrations/0020_member_photos.sql`
 - `supabase/migrations/0021_member_anniversary_photos.sql`
 - `supabase/migrations/0022_admin_update_member_invite.sql`
+- `supabase/migrations/0023_admin_delete_member_invite.sql`
 
 Dues default to a full year from January 2026 (twelve months at the configured monthly amount, default 1000 pence, £120). Administrators may set a later payment start for a new member so earlier months are not billed; outstanding rows before that month are marked not applicable, and missing months from the start through the current Europe/London month are created. Outstanding is calculated for the year being viewed; unpaid months from an earlier year stay on that year and are not added to a later year. Administrators can open a previous year on the Payments ledger to record those months, including every outstanding month as a full-year payment. Future months in the current year are not treated as owing. Members see outstanding months and bank details only. `0010_repair_dues_writes.sql` adds insert/update policies so the audited dues functions can write while `FORCE ROW LEVEL SECURITY` is on. Authenticated clients still have no INSERT or UPDATE grant on `dues`. `0012_admin_member_record.sql` lets an administrator correct another member's directory fields and revokes direct execute on `apply_member_dues_start`.
 

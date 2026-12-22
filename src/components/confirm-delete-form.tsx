@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import { dangerButtonClass, dangerOutlineButtonClass, ghostButtonClass } from '@/lib/ui'
 
 interface ConfirmDeleteFormProps {
@@ -11,6 +11,8 @@ interface ConfirmDeleteFormProps {
 	title: string
 	body: string
 	confirmLabel: string
+	/** Extra classes for the first button, for use in compact rows. */
+	triggerClassName?: string
 }
 
 export const ConfirmDeleteForm = ({
@@ -21,8 +23,11 @@ export const ConfirmDeleteForm = ({
 	title,
 	body,
 	confirmLabel,
+	triggerClassName = '',
 }: ConfirmDeleteFormProps) => {
 	const [asking, setAsking] = useState(false)
+	const titleId = useId()
+	const bodyId = useId()
 
 	return (
 		<form action={action}>
@@ -31,13 +36,13 @@ export const ConfirmDeleteForm = ({
 				<div
 					className="rounded-lg border border-red-200 bg-red-50 p-4"
 					role="alertdialog"
-					aria-labelledby="delete-title"
-					aria-describedby="delete-body"
+					aria-labelledby={titleId}
+					aria-describedby={bodyId}
 				>
-					<p id="delete-title" className="text-sm font-semibold text-red-900">
+					<p id={titleId} className="text-sm font-semibold text-red-900">
 						{title}
 					</p>
-					<p id="delete-body" className="mt-1 text-sm leading-6 text-red-900/80">
+					<p id={bodyId} className="mt-1 text-sm leading-6 text-red-900/80 [overflow-wrap:anywhere]">
 						{body}
 					</p>
 					<div className="mt-4 flex flex-wrap gap-2">
@@ -54,7 +59,7 @@ export const ConfirmDeleteForm = ({
 					</div>
 				</div>
 			) : (
-				<button type="button" className={dangerOutlineButtonClass} onClick={() => setAsking(true)}>
+				<button type="button" className={`${dangerOutlineButtonClass} ${triggerClassName}`} onClick={() => setAsking(true)}>
 					{triggerLabel}
 				</button>
 			)}

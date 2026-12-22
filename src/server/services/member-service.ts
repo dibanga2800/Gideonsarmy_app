@@ -22,6 +22,7 @@ import {
 } from '@/server/repositories/profile-repository'
 import {
 	createMemberInviteRecord,
+	deleteMemberInviteRecord,
 	findOpenInviteByEmail,
 	listOpenMemberInvites,
 	updateMemberInviteRecord,
@@ -603,6 +604,24 @@ export const resendMemberInviteEmail = async (
 	}
 
 	return { ok: true }
+}
+
+export const deleteMemberInvite = async (
+	inviteId: string,
+): Promise<{ ok: true } | { ok: false; code: 'used' | 'database' | 'denied' }> => {
+	const session = await getCurrentSession()
+
+	if (!canAccessAdmin(session.access)) {
+		logEvent({
+			operation: 'members.deleteInvite',
+			status: 'denied',
+			errorCategory: 'authorization',
+		})
+		return { ok: false, code: 'denied' }
+	}
+
+	const deleted = await deleteMemberInviteRecord(inviteId)
+	return deleted.ok ? { ok: true } : { ok: false, code: deleted.reason }
 }
 
 export const updateMemberInvite = async (

@@ -42,7 +42,7 @@ const CelebrantCard = ({ item, kind }: { item: Celebrant; kind: 'birthday' | 'an
 		)}
 		<div className="flex items-start justify-between gap-2 p-3.5">
 			<div className="min-w-0">
-				<p className="truncate text-sm font-semibold text-navy-950">{item.name}</p>
+				<p className="line-clamp-2 text-sm font-semibold text-navy-950">{item.name}</p>
 				<p className="text-[0.8125rem] text-slate-500">{item.label}</p>
 			</div>
 			{item.isToday ? <StatusBadge tone="brand">Today</StatusBadge> : null}

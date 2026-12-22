@@ -131,6 +131,8 @@ export const sendDueNotifications = async (
 		.from('notifications')
 		.select(NOTIFICATION_SELECT)
 		.eq('status', 'PENDING')
+		// Sent only by its own job: the stored text would lose the designed email.
+		.neq('notification_type', 'CHRISTMAS_GREETING')
 		.lte('scheduled_at', now.toISOString())
 
 	if (filters.types) {
@@ -264,7 +266,56 @@ const loadMemberEmails = async (ids: string[]) => {
 	return emails
 }
 
-const markNotification = async (id: string, status: NotificationStatus) => {
+export const listUnsentNotifications = async (type: NotificationType, idempotencyKeys: string[]) => {
+	if (idempotencyKeys.length === 0) {
+		return []
+	}
+
+	const supabase = createSupabaseAdminClient()
+	const { data, error } = await supabase
+		.from('notifications')
+		.select(NOTIFICATION_SELECT)
+		.eq('notification_type', type)
+		.in('status', ['PENDING', 'FAILED'])
+		.in('idempotency_key', idempotencyKeys)
+		.limit(200)
+
+	if (error) {
+		logEvent({
+			operation: 'notifications.listUnsent',
+			status: 'error',
+			errorCategory: 'database',
+		})
+		return []
+	}
+
+	return parsePending(data)
+}
+
+/** Marks an unsent row as sent before emailing, so overlapping runs cannot both send it. */
+export const claimNotification = async (id: string) => {
+	const supabase = createSupabaseAdminClient()
+	const { data, error } = await supabase
+		.from('notifications')
+		.update({ status: 'SENT', sent_at: new Date().toISOString() })
+		.eq('id', id)
+		.in('status', ['PENDING', 'FAILED'])
+		.select('id')
+		.maybeSingle()
+
+	if (error) {
+		logEvent({
+			operation: 'notifications.claim',
+			status: 'error',
+			errorCategory: 'database',
+		})
+		return false
+	}
+
+	return Boolean(data)
+}
+
+export const markNotification = async (id: string, status: NotificationStatus) => {
 	const supabase = createSupabaseAdminClient()
 	const { error } = await supabase
 		.from('notifications')

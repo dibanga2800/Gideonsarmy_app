@@ -151,7 +151,7 @@ const MemberDetailPage = async ({ params, searchParams }: MemberDetailPageProps)
 				) : null}
 			</NoticeStack>
 
-			<div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_22rem] xl:items-start">
+			<div className="grid grid-cols-[minmax(0,1fr)] gap-5 xl:grid-cols-[minmax(0,1fr)_22rem] xl:items-start">
 				<div className="space-y-5">
 					<form action={saveMemberRecordAction}>
 						<input type="hidden" name="memberId" value={member.id} />
@@ -270,8 +270,8 @@ const MemberDetailPage = async ({ params, searchParams }: MemberDetailPageProps)
 								Opening Payments creates the current month for active members.
 							</EmptyState>
 						) : (
-							<div className="overflow-x-auto">
-								<table className={tableClass}>
+							<div className="relative overflow-x-auto">
+								<table className={`${tableClass} stack-table`}>
 									<caption className="sr-only">Dues for {memberName}</caption>
 									<thead className={theadClass}>
 										<tr>

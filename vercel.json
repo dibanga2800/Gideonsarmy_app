@@ -7,6 +7,14 @@
 		{
 			"path": "/api/jobs/notifications",
 			"schedule": "0 18 * * *"
+		},
+		{
+			"path": "/api/jobs/christmas",
+			"schedule": "0 5 24 12 *"
+		},
+		{
+			"path": "/api/jobs/christmas",
+			"schedule": "30 5 24 12 *"
 		}
 	]
 }

@@ -32,6 +32,7 @@ export const NOTIFICATION_TYPES = [
 	'EVENT_REMINDER',
 	'CELEBRATION_DIGEST',
 	'MEMBER_INVITE',
+	'CHRISTMAS_GREETING',
 ] as const
 export type NotificationType = (typeof NOTIFICATION_TYPES)[number]
 

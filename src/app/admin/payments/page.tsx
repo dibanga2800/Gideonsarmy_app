@@ -294,8 +294,8 @@ const PaymentsPage = async ({ searchParams }: PaymentsPageProps) => {
 					</EmptyState>
 				) : (
 					<>
-						<div className="overflow-x-auto">
-							<table className={tableClass}>
+						<div className="relative overflow-x-auto">
+							<table className={`${tableClass} stack-table`}>
 								<caption className="sr-only">Payment submissions</caption>
 								<thead className={theadClass}>
 									<tr>
@@ -320,13 +320,13 @@ const PaymentsPage = async ({ searchParams }: PaymentsPageProps) => {
 												<td className={`${tdClass} text-right font-semibold`}>
 													{formatPenceAsGbp(submission.amount_pence)}
 												</td>
-												<td className={`${tdClass} whitespace-nowrap text-slate-600`}>
+												<td data-label="Received" className={`${tdClass} whitespace-nowrap text-slate-600`}>
 													{formatCalendarDate(submission.payment_date)}
 												</td>
 												<td className={tdClass}>
 													<PaymentStatusBadge status={submission.status} />
 												</td>
-												<td className={`${tdClass} text-slate-600`}>
+												<td data-label="Evidence" className={`${tdClass} text-slate-600`}>
 													{files.length > 0 ? (
 														<span className="inline-flex items-center gap-1">
 															<Icon name="file" className="h-4 w-4" />

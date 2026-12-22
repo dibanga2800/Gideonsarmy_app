@@ -1,14 +1,10 @@
 import Link from 'next/link'
-import { Icon } from '@/components/icons'
-
-const MIXLR_EMBED = 'https://mixlr.com/rccg-radio/embed'
-const MIXLR_FALLBACK = 'https://myrccgradio.mixlr.com/'
 
 const socialLinkClass =
-	'inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-cream-100 hover:text-navy-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-600'
+	'inline-flex h-11 w-11 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-cream-100 hover:text-navy-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-600'
 
 const textLinkClass =
-	'rounded-sm text-slate-600 transition-colors hover:text-navy-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-600'
+	'rounded-sm [@media(pointer:coarse)]:py-2.5 text-slate-600 transition-colors hover:text-navy-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-600'
 
 const SocialLinks = () => (
 	<nav className="flex items-center gap-1" aria-label="Parish social media">
@@ -53,41 +49,10 @@ const SocialLinks = () => (
 	</nav>
 )
 
-/**
- * The radio player only loads when opened, so the page does not pull in a
- * third-party frame for people who never listen.
- */
-const RadioPlayer = () => (
-	<details className="group rounded-xl border border-line bg-white">
-		<summary className="flex min-h-11 cursor-pointer list-none items-center gap-3 rounded-xl px-4 text-sm font-medium text-navy-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-600 [&::-webkit-details-marker]:hidden">
-			<Icon name="radio" className="h-[1.125rem] w-[1.125rem] text-navy-700" />
-			<span className="flex-1">Listen to RCCG Radio</span>
-			<span className="text-xs text-slate-500 group-open:hidden">Open player</span>
-			<span className="hidden text-xs text-slate-500 group-open:inline">Hide player</span>
-		</summary>
-		<div className="px-4 pb-4">
-			<iframe
-				title="RCCG Radio live player"
-				src={MIXLR_EMBED}
-				className="h-40 w-full rounded-lg border border-line bg-cream-50"
-				loading="lazy"
-				referrerPolicy="strict-origin-when-cross-origin"
-				allow="autoplay"
-			/>
-			<p className="mt-2 text-xs text-slate-500">
-				Player not starting?{' '}
-				<a href={MIXLR_FALLBACK} className={`${textLinkClass} font-medium underline`} rel="noreferrer" target="_blank">
-					Open the full stream
-				</a>
-			</p>
-		</div>
-	</details>
-)
-
 export const SiteFooter = () => {
 	return (
 		<footer className="mt-auto border-t border-line px-4 sm:px-6 lg:px-10">
-			<div className="mx-auto grid w-full max-w-6xl gap-6 py-8 lg:grid-cols-[1fr_minmax(18rem,24rem)] lg:items-start">
+			<div className="mx-auto w-full max-w-6xl pb-24 pt-8">
 				<div className="space-y-3">
 					<p className="text-sm font-semibold text-navy-900">
 						Gideon&apos;s Army Men&apos;s Fellowship
@@ -108,7 +73,6 @@ export const SiteFooter = () => {
 						</p>
 					</div>
 				</div>
-				<RadioPlayer />
 			</div>
 		</footer>
 	)

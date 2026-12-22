@@ -62,6 +62,7 @@ interface MembersPageProps {
 		error?: string
 		reason?: string
 		invited?: string
+		inviteDeleted?: string
 		updated?: string
 		email?: string
 		approved?: string
@@ -205,6 +206,18 @@ const MembersPage = async ({ searchParams }: MembersPageProps) => {
 							: 'The details were saved and a fresh email was sent.'}
 					</AlertNotice>
 				) : null}
+				{searchParams.inviteDeleted === '1' ? (
+					<AlertNotice kind="success" title="Invitation deleted">
+						It has been removed from the open invitations.
+					</AlertNotice>
+				) : null}
+				{searchParams.error === 'invite-delete' ? (
+					<AlertNotice kind="danger" title="Invitation not deleted">
+						{searchParams.reason === 'used'
+							? 'It has already been used or no longer exists.'
+							: 'That change couldn\u2019t be completed. Try again.'}
+					</AlertNotice>
+				) : null}
 				{searchParams.error === 'invite' ? (
 					<AlertNotice kind="danger" title="Invitation not sent">
 						{inviteErrorMessage(searchParams.reason)}
@@ -222,6 +235,7 @@ const MembersPage = async ({ searchParams }: MembersPageProps) => {
 				) : null}
 				{searchParams.error &&
 				searchParams.error !== 'invite' &&
+				searchParams.error !== 'invite-delete' &&
 				searchParams.error !== 'create' &&
 				searchParams.error !== 'approve' ? (
 					<AlertNotice kind="danger" title="Membership not updated">
@@ -342,8 +356,8 @@ const MembersPage = async ({ searchParams }: MembersPageProps) => {
 					</EmptyState>
 				) : (
 					<>
-						<div className="overflow-x-auto">
-							<table className={tableClass}>
+						<div className="relative overflow-x-auto">
+							<table className={`${tableClass} stack-table`}>
 								<caption className="sr-only">Fellowship members</caption>
 								<thead className={theadClass}>
 									<tr>
