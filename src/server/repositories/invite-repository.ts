@@ -38,6 +38,8 @@ export interface MemberInvitePage {
 	totalPages: number
 }
 
+export type InviteDeleteResult = { ok: true } | { ok: false; reason: 'used' | 'database' }
+
 export type InviteUpdateResult =
 	| { ok: true; invite: MemberInvite }
 	| { ok: false; reason: 'exists' | 'used' | 'database' | 'invalid' }
@@ -236,6 +238,31 @@ export const updateMemberInviteRecord = async (
 
 	logEvent({
 		operation: 'members.updateInvite',
+		status: 'error',
+		errorCategory: 'database',
+		errorCode: error.code,
+	})
+	return { ok: false, reason: 'database' }
+}
+
+export const deleteMemberInviteRecord = async (
+	inviteId: string,
+): Promise<InviteDeleteResult> => {
+	const supabase = createSupabaseServerClient()
+	const { error } = await supabase.rpc('admin_delete_member_invite', {
+		p_invite_id: inviteId,
+	})
+
+	if (!error) {
+		return { ok: true }
+	}
+
+	if ((error.message ?? '').toLowerCase().includes('already been used')) {
+		return { ok: false, reason: 'used' }
+	}
+
+	logEvent({
+		operation: 'members.deleteInvite',
 		status: 'error',
 		errorCategory: 'database',
 		errorCode: error.code,

@@ -17,6 +17,7 @@ import {
 	createMemberManually,
 	changeMemberPassword,
 	deleteMemberAccount,
+	deleteMemberInvite,
 	inviteMember,
 	removeOwnPortrait,
 	removeOwnAnniversaryPhoto,
@@ -29,6 +30,8 @@ import {
 } from '@/server/services/member-service'
 
 const inviteEmailSchema = z.string().trim().email().max(254).transform((value) => value.toLowerCase())
+
+const inviteIdSchema = z.string().uuid()
 
 const formValue = (formData: FormData, key: string) => {
 	const value = formData.get(key)
@@ -277,6 +280,23 @@ export const updateMemberInviteAction = async (formData: FormData) => {
 
 	revalidatePath('/admin/members')
 	redirect(result.emailed ? '/admin/members?updated=1' : '/admin/members?updated=1&email=0')
+}
+
+export const deleteMemberInviteAction = async (formData: FormData) => {
+	const inviteId = inviteIdSchema.safeParse(formValue(formData, 'inviteId'))
+
+	if (!inviteId.success) {
+		redirect('/admin/members?error=invite-delete')
+	}
+
+	const result = await deleteMemberInvite(inviteId.data)
+
+	if (!result.ok) {
+		redirect(`/admin/members?error=invite-delete&reason=${result.code}`)
+	}
+
+	revalidatePath('/admin/members')
+	redirect('/admin/members?inviteDeleted=1')
 }
 
 export const createMemberManuallyAction = async (formData: FormData) => {
