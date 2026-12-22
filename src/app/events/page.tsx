@@ -228,8 +228,8 @@ const EventsPage = async ({ searchParams }: EventsPageProps) => {
 							}
 						/>
 					) : (
-						<div className="overflow-x-auto">
-							<table className={tableClass}>
+						<div className="relative overflow-x-auto">
+							<table className={`${tableClass} stack-table`}>
 								<caption className="sr-only">Stored events</caption>
 								<thead className={theadClass}>
 									<tr>
@@ -246,7 +246,7 @@ const EventsPage = async ({ searchParams }: EventsPageProps) => {
 										<tr key={event.id} className={trClass}>
 											<td className={`${tdClass} font-medium`}>{event.title}</td>
 											<td className={`${tdClass} text-slate-600`}>{eventTypeLabel(event.event_type)}</td>
-											<td className={`${tdClass} whitespace-nowrap text-slate-600`}>
+											<td data-label="Starts" className={`${tdClass} whitespace-nowrap text-slate-600`}>
 												{formatLondonDateTime(event.start_at)}
 											</td>
 											<td className={`${tdClass} text-right`}>

@@ -62,3 +62,76 @@ body {
 		radial-gradient(48rem 20rem at 100% 0%, rgb(209 176 103 / 0.24), transparent 65%),
 		radial-gradient(30rem 18rem at 0% 100%, rgb(63 81 114 / 0.35), transparent 70%);
 }
+
+/* Long addresses and links wrap instead of widening the page. */
+body {
+	overflow-wrap: break-word;
+}
+
+@media (pointer: coarse) {
+	/* iOS Safari zooms into any field with text under 16px and leaves the page
+	   zoomed, so it then slides sideways under the finger. */
+	input:not([type='checkbox']):not([type='radio']),
+	select:not([hidden]),
+	textarea:not([hidden]) {
+		font-size: 16px;
+		min-height: 2.75rem;
+	}
+
+	a,
+	button,
+	summary,
+	label {
+		touch-action: manipulation;
+	}
+}
+
+/*
+ * Below the sm breakpoint a `stack-table` shows each row as a small card, so no
+ * column is hidden off the side of a phone. The doubled class outranks the
+ * cell padding utilities.
+ */
+@media (max-width: 639px) {
+	.stack-table.stack-table thead {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+
+	.stack-table.stack-table,
+	.stack-table.stack-table tbody {
+		display: block;
+		width: 100%;
+	}
+
+	.stack-table.stack-table tr {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.5rem 0.75rem;
+		padding: 0.875rem 1.25rem;
+	}
+
+	.stack-table.stack-table td {
+		display: block;
+		min-width: 0;
+		padding: 0;
+		text-align: left;
+	}
+
+	.stack-table.stack-table td:first-child {
+		flex-basis: 100%;
+	}
+
+	.stack-table.stack-table td:last-child {
+		margin-left: auto;
+	}
+
+	.stack-table.stack-table td[data-label]::before {
+		content: attr(data-label) ' ';
+		font-weight: 400;
+		color: #64748b;
+	}
+}

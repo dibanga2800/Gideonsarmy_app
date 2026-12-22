@@ -5,6 +5,7 @@ import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
 import { FlashToasts } from '@/components/flash-toasts'
 import { NavigationProgress } from '@/components/navigation-progress'
+import { RadioDock } from '@/components/radio-dock'
 import { canAccessAdmin, canAccessMemberApp } from '@/lib/auth/access'
 import { memberDisplayName } from '@/lib/members/display'
 import { getCurrentSession } from '@/server/services/auth-service'
@@ -39,6 +40,7 @@ export const AppShell = async ({ children }: { children: ReactNode }) => {
 			<Suspense fallback={null}>
 				<FlashToasts />
 			</Suspense>
+			<RadioDock />
 		</>
 	)
 

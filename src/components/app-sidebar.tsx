@@ -79,8 +79,17 @@ const Brand = () => (
 	</Link>
 )
 
-const NavList = ({ groups, pathname }: { groups: NavGroup[]; pathname: string }) => (
-	<nav aria-label="Main" className="flex-1 space-y-6 overflow-y-auto px-3 py-5">
+const NavList = ({
+	groups,
+	pathname,
+	onNavigate,
+}: {
+	groups: NavGroup[]
+	pathname: string
+	/** Tapping the current page does not change the path, so close on tap too. */
+	onNavigate: () => void
+}) => (
+	<nav aria-label="Main" className="flex-1 space-y-6 px-3 py-5">
 		{groups.map((group) => (
 			<div key={group.label}>
 				<p className="px-3 text-xs font-medium text-white/55">{group.label}</p>
@@ -92,7 +101,8 @@ const NavList = ({ groups, pathname }: { groups: NavGroup[]; pathname: string })
 								<Link
 									href={item.href}
 									aria-current={active ? 'page' : undefined}
-									className={`group relative flex min-h-10 items-center gap-3 rounded-lg px-3 text-sm transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-gold-400 ${
+									onClick={onNavigate}
+									className={`group relative flex min-h-10 [@media(pointer:coarse)]:min-h-11 items-center gap-3 rounded-lg px-3 text-sm transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-gold-400 ${
 										active
 											? 'bg-white/10 font-semibold text-white'
 											: 'font-medium text-white/70 hover:bg-white/5 hover:text-white'
@@ -169,20 +179,30 @@ export const AppSidebar = ({ isAdmin, unreadNoticeCount, memberName, memberEmail
 		const previousOverflow = document.body.style.overflow
 		document.body.style.overflow = 'hidden'
 		document.addEventListener('keydown', onKey)
+		// Rotating an iPad past the desktop breakpoint hides the drawer; close it
+		// too, or the page behind stays locked.
+		const desktop = window.matchMedia('(min-width: 1024px)')
+		const onDesktop = () => {
+			if (desktop.matches) {
+				setOpen(false)
+			}
+		}
+		desktop.addEventListener('change', onDesktop)
 		return () => {
+			desktop.removeEventListener('change', onDesktop)
 			document.body.style.overflow = previousOverflow
 			document.removeEventListener('keydown', onKey)
 		}
 	}, [open])
 
 	const panel = (extra?: ReactNode) => (
-		<div className="lamplight flex h-full flex-col">
-			<div className="flex h-16 items-center justify-between gap-3 border-b border-white/10 px-5">
+		<div className="lamplight flex h-full flex-col overflow-y-auto overscroll-contain">
+			<div className="flex h-16 shrink-0 items-center justify-between gap-3 border-b border-white/10 px-5">
 				<Brand />
 				{extra}
 			</div>
-			<NavList groups={groups} pathname={pathname} />
-			<figure className="mx-5 mb-4 border-l-2 border-gold-400/60 pl-3">
+			<NavList groups={groups} pathname={pathname} onNavigate={() => setOpen(false)} />
+			<figure className="mx-5 mb-4 border-l-2 border-gold-400/60 pl-3 [@media(max-height:760px)]:hidden">
 				<blockquote className="font-serif text-[0.9375rem] italic leading-snug text-white/80">
 					The sword of the Lord, and of Gideon.
 				</blockquote>
@@ -202,7 +222,7 @@ export const AppSidebar = ({ isAdmin, unreadNoticeCount, memberName, memberEmail
 				<Brand />
 				<button
 					type="button"
-					className="relative inline-flex h-10 w-10 items-center justify-center rounded-lg text-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400"
+					className="relative inline-flex h-11 w-11 items-center justify-center rounded-lg text-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400"
 					aria-label="Open menu"
 					aria-expanded={open}
 					aria-controls="mobile-navigation"
@@ -228,7 +248,7 @@ export const AppSidebar = ({ isAdmin, unreadNoticeCount, memberName, memberEmail
 							<button
 								type="button"
 								autoFocus
-								className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-white/80 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400"
+								className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-white/80 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400"
 								aria-label="Close menu"
 								onClick={() => setOpen(false)}
 							>

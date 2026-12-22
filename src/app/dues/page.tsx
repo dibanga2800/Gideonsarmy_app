@@ -140,8 +140,8 @@ const DuesPage = async ({ searchParams }: DuesPageProps) => {
 							Months appear here as they fall due.
 						</EmptyState>
 					) : (
-						<div className="overflow-x-auto">
-							<table className={tableClass}>
+						<div className="relative overflow-x-auto">
+							<table className={`${tableClass} stack-table`}>
 								<caption className="sr-only">Monthly dues for {page.year}</caption>
 								<thead className={theadClass}>
 									<tr>
@@ -155,8 +155,8 @@ const DuesPage = async ({ searchParams }: DuesPageProps) => {
 									{months.map((row) => (
 										<tr key={row.id} className={trClass}>
 											<td className={`${tdClass} font-medium`}>{formatDueMonth(row.due_month)}</td>
-											<td className={`${tdClass} text-right`}>{formatPenceAsGbp(row.amount_due_pence)}</td>
-											<td className={`${tdClass} text-right`}>{formatPenceAsGbp(row.amount_paid_pence)}</td>
+											<td data-label="Due" className={`${tdClass} text-right`}>{formatPenceAsGbp(row.amount_due_pence)}</td>
+											<td data-label="Paid" className={`${tdClass} text-right`}>{formatPenceAsGbp(row.amount_paid_pence)}</td>
 											<td className={tdClass}>
 												<DuesStatusBadge status={row.status} />
 											</td>

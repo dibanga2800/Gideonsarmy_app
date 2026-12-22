@@ -14,7 +14,7 @@ export const SiteHeaderSignIn = () => {
 	return (
 		<Link
 			href="/login"
-			className="inline-flex min-h-9 items-center rounded-lg bg-gold-500 px-3.5 text-sm font-semibold text-navy-950 transition-colors hover:bg-gold-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-300"
+			className="inline-flex min-h-9 [@media(pointer:coarse)]:min-h-11 items-center rounded-lg bg-gold-500 px-3.5 text-sm font-semibold text-navy-950 transition-colors hover:bg-gold-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-300"
 		>
 			Sign in
 		</Link>

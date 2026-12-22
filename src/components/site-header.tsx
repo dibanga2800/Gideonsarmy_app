@@ -11,7 +11,7 @@ interface SiteHeaderProps {
 }
 
 const linkClass =
-	'inline-flex min-h-9 items-center rounded-lg px-3 text-sm font-medium text-white/80 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400'
+	'inline-flex min-h-9 [@media(pointer:coarse)]:min-h-11 items-center rounded-lg px-3 text-sm font-medium text-white/80 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400'
 
 /** Header for visitors and for signed-in accounts that are not yet approved. */
 export const SiteHeader = ({ access }: SiteHeaderProps) => {

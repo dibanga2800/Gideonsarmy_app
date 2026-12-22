@@ -40,7 +40,7 @@ const CelebrationList = ({
 								<CelebrantPortrait name={item.name} photoUrl={item.photoUrl} />
 							)}
 							<div className="min-w-0 flex-1">
-								<p className="truncate text-sm font-medium text-navy-950">{item.name}</p>
+								<p className="text-sm font-medium text-navy-950">{item.name}</p>
 								<p className="text-[0.8125rem] text-slate-500">{item.label}</p>
 							</div>
 							{item.isToday ? <StatusBadge tone="brand">Today</StatusBadge> : null}
