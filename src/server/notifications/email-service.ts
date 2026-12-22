@@ -74,6 +74,13 @@ const gmailEmailService = (user: string, appPassword: string, from: string): Ema
 					subject: message.subject,
 					text: message.text,
 					html: message.html,
+					attachments: message.inlineImages?.map((image) => ({
+						cid: image.cid,
+						filename: image.filename,
+						contentType: image.contentType,
+						content: image.base64,
+						encoding: 'base64',
+					})),
 				})
 
 				const rejected = Array.isArray(info.rejected) ? info.rejected.length : 0
@@ -121,6 +128,12 @@ const resendEmailService = (apiKey: string, from: string): EmailService => ({
 					text: message.text,
 					html: message.html,
 					reply_to: from,
+					attachments: message.inlineImages?.map((image) => ({
+						filename: image.filename,
+						content: image.base64,
+						content_type: image.contentType,
+						content_id: image.cid,
+					})),
 				}),
 			})
 
